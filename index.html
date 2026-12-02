@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e54858" />
+  <meta name="description" content="LifeLink connects people who need blood with volunteer donors in their area." />
+  <title>LifeLink | Blood Donation Network</title>
+  <link rel="icon" href="assets/lifelink-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" data-page="dashboard" aria-label="LifeLink home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6.2-10-14a6 6 0 0 1 10-4.2A6 6 0 0 1 26 13c0 7.8-10 14-10 14Z"/><path d="M16 11v10M11 16h10"/></svg></span>
+        <span class="brand-copy"><strong>LifeLink</strong><small>Blood donation network</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span><span>Overview</span></a>
+        <a class="nav-link" href="#donors" data-page="donors"><span class="nav-icon" data-icon="users"></span><span>Find donors</span><span class="nav-count" id="donorNavCount">08</span></a>
+        <a class="nav-link" href="#register" data-page="register"><span class="nav-icon" data-icon="heart"></span><span>Become a donor</span></a>
+        <a class="nav-link" href="#request" data-page="request"><span class="nav-icon" data-icon="plus-circle"></span><span>Request blood</span></a>
+        <a class="nav-link" href="#requests" data-page="requests"><span class="nav-icon" data-icon="clipboard"></span><span>Blood requests</span></a>
+      </nav>
+
+      <div class="sidebar-label sidebar-label-spaced">RESOURCES</div>
+      <nav class="nav-list">
+        <a class="nav-link" href="#about" data-page="about"><span class="nav-icon" data-icon="info"></span><span>How it works</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon" data-icon="shield"></span>
+          <strong>Give safely</strong>
+          <p>Donation eligibility and blood matching must be confirmed by a qualified blood bank.</p>
+          <button class="text-button" type="button" data-action="open-guidelines">Read safety notes <span data-icon="arrow-up-right"></span></button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar avatar-dark">LL</div>
+          <div class="profile-copy"><strong>Guest workspace</strong><small>Local demo mode</small></div>
+          <span class="status-dot" title="Demo mode"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+        <div class="topbar-context">
+          <div class="eyebrow">LIFELINK / COMMUNITY</div>
+          <div class="topbar-title" id="topbarTitle">Overview</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="demo-indicator"><span></span> Demo workspace</div>
+          <button class="topbar-help" type="button" data-page="about"><span data-icon="help"></span><span>Help center</span></button>
+          <div class="avatar avatar-red" aria-label="Guest profile">G</div>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <!-- DASHBOARD -->
+        <section class="page-section" id="page-dashboard" data-title="Overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow red-eyebrow">COMMUNITY FIRST. EVERY DROP COUNTS.</div>
+              <h1>Make a difference,<br /><span>one donation at a time.</span></h1>
+              <p class="lead">Find nearby volunteer donors, offer help, or request the blood support your community needs.</p>
+              <div class="welcome-actions">
+                <button class="btn btn-primary" type="button" data-page="donors"><span data-icon="search"></span> Find a donor</button>
+                <button class="btn btn-secondary" type="button" data-page="register"><span data-icon="heart"></span> Become a donor</button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-label="Illustration of a blood donation bag and heart" role="img">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-blob"></div>
+              <div class="blood-bag"><div class="bag-hook"></div><div class="bag-neck"></div><div class="bag-body"><span class="bag-drop">+</span><span class="bag-label">LIFE<br />LINK</span></div><div class="bag-tube"></div><div class="bag-dropper"></div></div>
+              <div class="hero-float float-top"><span data-icon="heart-fill"></span> Every donor matters</div>
+              <div class="hero-float float-bottom"><span class="mini-pulse"></span> Community powered</div>
+            </div>
+          </div>
+
+          <div class="section-heading stats-heading"><div><h2>Community snapshot</h2><p>A quick look at this local demo network.</p></div><span class="live-label"><span></span> Updates as you interact</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon stat-red" data-icon="users"></span><span class="stat-note">In this demo</span></div><div class="stat-value" id="statDonors">08</div><div class="stat-label">Volunteer donor profiles</div><div class="stat-footer"><span class="stat-dot green-dot"></span> Available profiles <strong id="statAvailable">06</strong></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon stat-orange" data-icon="alert"></span><span class="stat-note">Needs attention</span></div><div class="stat-value" id="statUrgent">02</div><div class="stat-label">Urgent blood requests</div><div class="stat-footer"><span class="stat-dot orange-dot"></span> Across the sample cities</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon stat-green" data-icon="check-circle"></span><span class="stat-note">Community action</span></div><div class="stat-value" id="statFulfilled">03</div><div class="stat-label">Requests marked fulfilled</div><div class="stat-footer"><span class="stat-dot green-dot"></span> Demo activity</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel panel-main">
+              <div class="panel-heading"><div><h2>Ways to help today</h2><p>Choose an action to get started.</p></div><span class="heading-icon" data-icon="sparkles"></span></div>
+              <div class="action-grid">
+                <button class="action-card action-card-red" type="button" data-page="request"><span class="action-icon" data-icon="plus-circle"></span><span class="action-title">Request blood</span><span class="action-copy">Share a blood need with the community.</span><span class="action-arrow" data-icon="arrow-right"></span></button>
+                <button class="action-card action-card-white" type="button" data-page="donors"><span class="action-icon action-icon-soft" data-icon="search"></span><span class="action-title">Find a donor</span><span class="action-copy">Explore donor profiles by blood group and city.</span><span class="action-arrow" data-icon="arrow-right"></span></button>
+                <button class="action-card action-card-white" type="button" data-page="register"><span class="action-icon action-icon-soft" data-icon="hand-heart"></span><span class="action-title">Join as a donor</span><span class="action-copy">Add your profile to this local demo directory.</span><span class="action-arrow" data-icon="arrow-right"></span></button>
+              </div>
+              <div class="panel-divider"></div>
+              <div class="panel-heading compact-heading"><div><h2>Recent blood requests</h2><p>Sample requests from the community board.</p></div><button class="link-button" type="button" data-page="requests">View all <span data-icon="arrow-right"></span></button></div>
+              <div class="recent-list" id="recentRequests"></div>
+            </section>
+            <aside class="panel panel-side">
+              <div class="panel-heading"><div><h2>Donation journey</h2><p>Simple steps. Real impact.</p></div></div>
+              <div class="journey-list">
+                <div class="journey-item"><div class="journey-number">01</div><div><strong>Find your match</strong><p>Search profiles by blood group and location.</p></div></div>
+                <div class="journey-item"><div class="journey-number">02</div><div><strong>Connect safely</strong><p>Use the contact details to coordinate next steps.</p></div></div>
+                <div class="journey-item"><div class="journey-number">03</div><div><strong>Donate at a center</strong><p>Let qualified staff assess eligibility and compatibility.</p></div></div>
+              </div>
+              <div class="quote-card"><span class="quote-mark">“</span><p>A small act of kindness can become someone's biggest hope.</p><span class="quote-caption">THE LIFELINK COMMUNITY</span></div>
+            </aside>
+          </div>
+          <div class="disclaimer-strip"><span class="disclaimer-icon" data-icon="shield-check"></span><p><strong>Important:</strong> LifeLink is an academic demonstration. It does not provide medical advice, verify donors, or replace a hospital or licensed blood bank.</p><button type="button" class="text-button" data-action="open-guidelines">Safety information <span data-icon="arrow-right"></span></button></div>
+        </section>
+
+        <!-- FIND DONORS -->
+        <section class="page-section" id="page-donors" data-title="Find donors" hidden>
+          <div class="page-intro-row"><div><div class="eyebrow red-eyebrow">DONOR DIRECTORY</div><h1>Find a helping hand.</h1><p class="lead">Search the sample directory by blood group, city, or donor name.</p></div><button class="btn btn-primary" type="button" data-page="register"><span data-icon="plus"></span> Add my profile</button></div>
+          <div class="filter-panel">
+            <div class="filter-title"><div><h2>Search donor profiles</h2><p>Use one or more filters to narrow the list.</p></div><span class="filter-icon" data-icon="sliders"></span></div>
+            <div class="filter-controls">
+              <label class="search-field"><span data-icon="search"></span><input id="donorSearch" type="search" placeholder="Search name or area..." autocomplete="off" /></label>
+              <label class="select-field"><span>Blood group</span><select id="bloodFilter"><option value="all">All blood groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+              <label class="select-field"><span>City</span><select id="cityFilter"><option value="all">All cities</option><option>Islamabad</option><option>Rawalpindi</option><option>Wah Cantt</option></select></label>
+              <label class="select-field"><span>Availability</span><select id="availabilityFilter"><option value="all">All profiles</option><option value="available">Available</option><option value="unavailable">Not available</option></select></label>
+              <button class="btn btn-light" type="button" id="clearDonorFilters">Clear</button>
+            </div>
+            <div class="results-meta"><span id="donorResultCount">8 profiles found</span><span class="demo-tag"><span></span> Includes sample profiles</span></div>
+          </div>
+          <div class="donor-grid" id="donorGrid" aria-live="polite"></div>
+          <div class="empty-state" id="donorEmpty" hidden><div class="empty-icon" data-icon="search-x"></div><h3>No matching donors found</h3><p>Try a different blood group or city, or clear your filters.</p><button class="btn btn-secondary" type="button" id="emptyClearDonorFilters">Clear filters</button></div>
+          <div class="disclaimer-strip"><span class="disclaimer-icon" data-icon="shield-check"></span><p><strong>Before you connect:</strong> Profiles are sample data or locally entered demo data. Confirm donor identity, eligibility, and compatibility through a qualified blood bank.</p></div>
+        </section>
+
+        <!-- REGISTER -->
+        <section class="page-section" id="page-register" data-title="Become a donor" hidden>
+          <div class="page-intro-row"><div><div class="eyebrow red-eyebrow">JOIN THE COMMUNITY</div><h1>Become a volunteer donor.</h1><p class="lead">Create a profile so people can find support in their area.</p></div><div class="intro-pill"><span data-icon="lock"></span> Saved on this device only</div></div>
+          <div class="form-layout">
+            <form class="form-card" id="donorForm" novalidate>
+              <div class="form-card-heading"><div><h2>Your donor profile</h2><p>Fields marked with <span class="required-star">*</span> are required.</p></div><span class="step-badge">01 / PROFILE</span></div>
+              <div class="form-grid">
+                <label class="form-field field-full"><span>Full name <b>*</b></span><input name="name" type="text" placeholder="e.g. Ayesha Khan" minlength="2" maxlength="60" required autocomplete="name" /><small>Enter the name you want displayed in the demo directory.</small></label>
+                <label class="form-field"><span>Blood group <b>*</b></span><select name="blood" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+                <label class="form-field"><span>City <b>*</b></span><select name="city" required><option value="">Select your city</option><option>Islamabad</option><option>Rawalpindi</option><option>Wah Cantt</option></select></label>
+                <label class="form-field"><span>Phone number <b>*</b></span><input name="phone" type="tel" placeholder="03XX-XXXXXXX" minlength="10" maxlength="20" required autocomplete="tel" /><small>Use a demo number during classroom testing.</small></label>
+                <label class="form-field"><span>Age <b>*</b></span><input name="age" type="number" min="18" max="100" placeholder="18 or above" required inputmode="numeric" /><small>Final eligibility is assessed by donation center staff.</small></label>
+                <label class="form-field"><span>Last donation (optional)</span><input name="lastDonation" type="date" id="lastDonationDate" /><small>Leave blank if you have not donated before.</small></label>
+                <label class="form-field"><span>Preferred contact time</span><select name="contactTime"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+                <div class="field-full availability-box"><label class="check-line"><input name="available" type="checkbox" checked /><span class="custom-check"></span><span><strong>I'm currently open to being contacted</strong><small>Choose this if you are open to being contacted about a demonstration request.</small></span></label></div>
+                <div class="field-full consent-box"><label class="check-line"><input name="consent" type="checkbox" required /><span class="custom-check"></span><span><strong>I understand this is a local academic demo <b>*</b></strong><small>My information is stored in this browser only. Real donor screening and matching must happen through a qualified center.</small></span></label></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit"><span data-icon="user-plus"></span> Save donor profile</button><button class="btn btn-plain" type="reset">Reset form</button></div>
+              <p class="form-footnote"><span data-icon="info"></span> Do not enter sensitive personal information into a shared or public computer.</p>
+            </form>
+            <aside class="form-aside">
+              <div class="aside-illustration"><span class="aside-heart" data-icon="heart-fill"></span><div class="aside-circle"></div><div class="aside-copy"><strong>Your time can<br />mean everything.</strong><small>One community. Many ways to help.</small></div></div>
+              <div class="aside-note"><span data-icon="clipboard-check"></span><div><strong>What happens next?</strong><p>Your profile appears in the local directory. A real donation center must assess health, eligibility, and compatibility before any donation.</p></div></div>
+              <div class="aside-note"><span data-icon="lock"></span><div><strong>Privacy in demo mode</strong><p>This prototype stores form entries in your browser's local storage. It does not send them to a server.</p></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- REQUEST BLOOD -->
+        <section class="page-section" id="page-request" data-title="Request blood" hidden>
+          <div class="page-intro-row"><div><div class="eyebrow red-eyebrow">ASK YOUR COMMUNITY</div><h1>Post a blood request.</h1><p class="lead">Share the essential details so local volunteers can understand how to help.</p></div><div class="intro-pill urgency-pill"><span data-icon="alert-circle"></span> Urgent requests are highlighted</div></div>
+          <div class="form-layout">
+            <form class="form-card" id="requestForm" novalidate>
+              <div class="form-card-heading"><div><h2>Request details</h2><p>Provide clear information for the community board.</p></div><span class="step-badge">01 / REQUEST</span></div>
+              <div class="form-grid">
+                <label class="form-field"><span>Patient / requester name <b>*</b></span><input name="patient" type="text" placeholder="e.g. Family member name" required minlength="2" maxlength="60" /></label>
+                <label class="form-field"><span>Blood group needed <b>*</b></span><select name="blood" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+                <label class="form-field"><span>City <b>*</b></span><select name="city" required><option value="">Select city</option><option>Islamabad</option><option>Rawalpindi</option><option>Wah Cantt</option></select></label>
+                <label class="form-field"><span>Hospital / medical center <b>*</b></span><input name="hospital" type="text" placeholder="e.g. Hospital name" required minlength="2" maxlength="90" /></label>
+                <label class="form-field"><span>Units requested <b>*</b></span><input name="units" type="number" min="1" max="20" value="1" required /></label>
+                <label class="form-field"><span>Required by <b>*</b></span><input name="neededBy" type="date" id="neededByDate" required /></label>
+                <label class="form-field"><span>Urgency <b>*</b></span><select name="urgency" required><option value="normal">Standard</option><option value="urgent">Urgent</option><option value="critical">Critical</option></select></label>
+                <label class="form-field"><span>Contact number <b>*</b></span><input name="phone" type="tel" placeholder="03XX-XXXXXXX" minlength="10" maxlength="20" required /></label>
+                <label class="form-field field-full"><span>Additional information (optional)</span><textarea name="notes" rows="3" maxlength="300" placeholder="Share helpful non-sensitive details (max 300 characters)..."></textarea></label>
+                <div class="field-full consent-box"><label class="check-line"><input name="consent" type="checkbox" required /><span class="custom-check"></span><span><strong>I confirm this is a demonstration request <b>*</b></strong><small>Do not use this prototype for emergency coordination. Contact a hospital or licensed blood bank directly for real needs.</small></span></label></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit"><span data-icon="send"></span> Publish request</button><button class="btn btn-plain" type="reset">Reset form</button></div>
+              <p class="form-footnote"><span data-icon="info"></span> If this is a real emergency, contact emergency services or the treating hospital immediately.</p>
+            </form>
+            <aside class="form-aside request-aside">
+              <div class="safety-card"><div class="safety-card-icon" data-icon="heart-pulse"></div><span class="eyebrow">A SAFER WAY TO HELP</span><h3>Use trusted medical channels.</h3><p>LifeLink is a classroom prototype. It cannot verify requests or arrange blood transfusions.</p><button class="text-button" type="button" data-action="open-guidelines">View safety notes <span data-icon="arrow-right"></span></button></div>
+              <div class="aside-note"><span data-icon="eye"></span><div><strong>Keep details relevant</strong><p>Share only what a volunteer needs to understand the request. Avoid posting medical records or identity documents.</p></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- REQUEST BOARD -->
+        <section class="page-section" id="page-requests" data-title="Blood requests" hidden>
+          <div class="page-intro-row"><div><div class="eyebrow red-eyebrow">COMMUNITY BOARD</div><h1>Requests that need support.</h1><p class="lead">Browse open requests and filter by blood group, city, or urgency.</p></div><button class="btn btn-primary" type="button" data-page="request"><span data-icon="plus"></span> Create request</button></div>
+          <div class="board-summary" id="requestSummary"></div>
+          <div class="filter-panel board-filter-panel"><div class="filter-controls">
+            <label class="select-field"><span>Blood group</span><select id="requestBloodFilter"><option value="all">All blood groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <label class="select-field"><span>City</span><select id="requestCityFilter"><option value="all">All cities</option><option>Islamabad</option><option>Rawalpindi</option><option>Wah Cantt</option></select></label>
+            <label class="select-field"><span>Priority</span><select id="requestUrgencyFilter"><option value="all">All priorities</option><option value="critical">Critical</option><option value="urgent">Urgent</option><option value="normal">Standard</option></select></label>
+            <label class="select-field"><span>Status</span><select id="requestStatusFilter"><option value="open">Open requests</option><option value="fulfilled">Fulfilled</option><option value="all">All requests</option></select></label>
+            <button class="btn btn-light" type="button" id="clearRequestFilters">Clear</button>
+          </div></div>
+          <div class="request-list" id="requestList" aria-live="polite"></div>
+          <div class="empty-state" id="requestEmpty" hidden><div class="empty-icon" data-icon="clipboard"></div><h3>No requests match these filters</h3><p>Change a filter or create a new demonstration request.</p><button class="btn btn-secondary" type="button" id="emptyClearRequestFilters">Clear filters</button></div>
+          <div class="disclaimer-strip"><span class="disclaimer-icon" data-icon="shield-check"></span><p><strong>Safety note:</strong> Do not rely on this board for real emergencies. Hospital staff must validate every request and arrange all clinical matching.</p></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page-section" id="page-about" data-title="How it works" hidden>
+          <div class="page-intro-row"><div><div class="eyebrow red-eyebrow">ABOUT LIFELINK</div><h1>Connection made clearer.</h1><p class="lead">A simple community directory concept designed to reduce friction when people want to offer or request help.</p></div><div class="about-mark"><span data-icon="heart-fill"></span></div></div>
+          <div class="about-feature-grid">
+            <article class="about-feature"><span class="feature-icon" data-icon="search"></span><h3>Find support</h3><p>Filter donor profiles by blood group, city, name, and availability.</p></article>
+            <article class="about-feature"><span class="feature-icon" data-icon="user-plus"></span><h3>Offer to help</h3><p>Create a simple profile with clear labels, input hints, and validation.</p></article>
+            <article class="about-feature"><span class="feature-icon" data-icon="clipboard-list"></span><h3>Share a request</h3><p>Post a community request and mark demonstration requests as fulfilled.</p></article>
+          </div>
+          <div class="about-content-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>How to use the website</h2><p>Three common tasks.</p></div></div><div class="how-steps"><div class="how-step"><div class="how-step-number">1</div><div><strong>Search or create a profile</strong><p>Open Find donors to filter profiles, or Become a donor to add a local demo record.</p></div></div><div class="how-step"><div class="how-step-number">2</div><div><strong>Review the details</strong><p>Check the displayed blood group, city, availability, and contact information.</p></div></div><div class="how-step"><div class="how-step-number">3</div><div><strong>Coordinate through professionals</strong><p>Any real donation must be screened and coordinated by a qualified medical center.</p></div></div></div></section>
+            <section class="panel principles-panel"><div class="panel-heading"><div><h2>Designed around people</h2><p>HCI choices used in this prototype.</p></div></div><div class="principle-row"><span data-icon="eye"></span><div><strong>Visibility</strong><p>Clear status labels, counts, and feedback messages.</p></div></div><div class="principle-row"><span data-icon="mouse-pointer"></span><div><strong>Affordances</strong><p>Buttons and fields look and behave as users expect.</p></div></div><div class="principle-row"><span data-icon="check-circle"></span><div><strong>Error prevention</strong><p>Required fields, sensible input limits, and confirmation prompts.</p></div></div><div class="principle-row"><span data-icon="smartphone"></span><div><strong>Responsive access</strong><p>Layouts adapt to desktop, tablet, and mobile widths.</p></div></div></section>
+          </div>
+          <div class="safety-large"><span class="safety-large-icon" data-icon="shield-alert"></span><div><h2>Medical and privacy disclaimer</h2><p>LifeLink is an educational HCI prototype, not a medical product or emergency service. Sample donor and request records are fictional. Any donor eligibility, blood type compatibility, transfusion decision, or donation procedure must be checked by qualified healthcare professionals and a licensed blood bank. Do not enter real patient or donor data in this demo. Data entered here stays in the browser's local storage and can be cleared from the browser.</p></div></div>
+        </section>
+
+        <footer class="app-footer"><span>© 2026 LifeLink · HCI Semester Project</span><span>Made for clarity, care, and community.</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- CONTACT / SAFETY MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" tabindex="-1">
+      <button class="modal-close icon-button" type="button" data-action="close-modal" aria-label="Close dialog"><span data-icon="x"></span></button>
+      <div id="modalIcon" class="modal-icon"><span data-icon="phone"></span></div>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"><button class="btn btn-primary" type="button" data-action="close-modal">Got it</button></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
